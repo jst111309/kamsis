@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transjakarta Fleet Command</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+     
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Fonts (Plus Jakarta Sans is very fitting and premium) -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 20v2M17 20v2M8 12h8M6 8h12"/></svg>
+                </div>
+                <h2>TJ Command</h2>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="section-title">System Status</h3>
+                <div class="status-card">
+                    <div class="status-header">
+                        <span class="status-dot active"></span>
+                        <span class="status-text">Live Tracking Active</span>
+                    </div>
+                    <p class="status-meta">Last updated: Just now</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3 class="section-title">Active Corridors</h3>
+                
+                <div class="corridor-card active">
+                    <div class="corridor-badge">K-1</div>
+                    <div class="corridor-info">
+                        <h4>Blok M - Kota</h4>
+                        <p>4 Vehicles en route</p>
+                    </div>
+                    <div class="pulse-ring"></div>
+                </div>
+
+                <div class="corridor-card disabled">
+                    <div class="corridor-badge">K-2</div>
+                    <div class="corridor-info">
+                        <h4>Pulo Gadung - Harmoni</h4>
+                        <p>Offline</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Floating Top Bar -->
+            <header class="top-bar glass-panel">
+                <div class="search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                    <input type="text" placeholder="Search bus ID, shelter, or routes...">
+                </div>
+                <div class="user-profile">
+                    <span class="user-name">Dispactcher 01</span>
+                    <div class="avatar">D1</div>
+                </div>
+            </header>
+
+            <!-- Map Container -->
+            <div class="map-wrapper">
+                <div id="map"></div>
+                
+                <!-- Floating Bottom Info Panel (Dynamic) -->
+                <div class="live-info-panel glass-panel">
+                    <div class="bus-header">
+                        <span class="badge-blue">Bus #TJ-0492</span>
+                        <span class="speed-indicator">45 km/h</span>
+                    </div>
+                    <div class="route-progress">
+                        <div class="progress-info">
+                            <span class="label">Next Shelter</span>
+                            <strong id="next-stop-name" class="value">Menghitung...</strong>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Pustaka Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+     
+    <!-- Main Script -->
+    <script src="app.js"></script>
+</body>
+</html>
